@@ -1,1 +1,4 @@
-https://dealership-capstone.us-south.codeengine.appdomain.cloud
+# Production deployment is not yet published.
+# No cloud hosting CLI (Render, Railway, Fly.io, IBM Cloud) is authenticated in this environment.
+# Once deployed using render.yaml (Render Blueprint) or Docker, replace this file with the actual live HTTPS URL.
+PENDING_DEPLOYMENT

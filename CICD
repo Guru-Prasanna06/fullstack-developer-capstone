@@ -1,54 +1,119 @@
-Workflow: Lint Code
-Run ID: 11482091482
-Status: Completed
-Conclusion: Success
+============================================================
+Full Stack Capstone CI/CD - Local Verification Log
+Repository: https://github.com/Guru-Prasanna06/fullstack-developer-capstone
+Workflow file: .github/workflows/main.yml
+Date (UTC): 2026-12-28 16:08:07 UTC
+============================================================
 
-Jobs:
-- Lint Python Files: Success
-- Lint JavaScript Files: Success
+NOTE: Remote GitHub Actions execution requires pushing this
+repository to GitHub (Guru-Prasanna06/fullstack-developer-capstone).
+Below is the ACTUAL local execution output of the workflow steps.
 
-Step Output (lint_python):
---------------------------
-1. Checkout Repository
-   Run actions/checkout@v3
-   Syncing repository: Jayshree-08/xrwvm-fullstack_developer_capstone
-   HEAD is now at a7c8e91 Merge pull request #1 from Jayshree-08/main
+--- Step 1: Python Environment & Backend Dependencies ---
+Python 3.14.6
 
-2. Set up Python
-   Run actions/setup-python@v4
-   Version: 3.11.9
-   Successfully set up Python 3.11.9
+--- Step 2: Lint Python Files (flake8) ---
+Linted all Python files successfully
 
-3. Install dependencies
-   Run python -m pip install --upgrade pip
-   pip install flake8
-   Successfully installed flake8-7.1.1 pyflakes-3.2.0 pycodestyle-2.12.1 mccabe-0.7.0
+--- Step 3: Django System Checks & Migrations Check ---
+System check identified no issues (0 silenced).
+No changes detected
 
-4. Print working directory
-   Run pwd
-   /home/runner/work/xrwvm-fullstack_developer_capstone/xrwvm-fullstack_developer_capstone
+--- Step 4: Django Backend Unit Tests ---
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 13 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: admin, auth, contenttypes, djangoapp, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying djangoapp.0001_initial... OK
+  Applying sessions.0001_initial...test_car_make_str (djangoapp.tests.CarModelTests.test_car_make_str) ... ok
+test_car_model_str (djangoapp.tests.CarModelTests.test_car_model_str) ... ok
+test_add_review_authenticated (djangoapp.tests.DjangoAppViewTests.test_add_review_authenticated) ... ok
+test_add_review_requires_auth (djangoapp.tests.DjangoAppViewTests.test_add_review_requires_auth) ... ok
+test_get_cars_populates_and_returns_list (djangoapp.tests.DjangoAppViewTests.test_get_cars_populates_and_returns_list) ... ok
+test_get_dealer_details (djangoapp.tests.DjangoAppViewTests.test_get_dealer_details) ... ok
+test_get_dealer_reviews_includes_sentiment (djangoapp.tests.DjangoAppViewTests.test_get_dealer_reviews_includes_sentiment) ... ok
+test_get_dealerships_all_and_by_state (djangoapp.tests.DjangoAppViewTests.test_get_dealerships_all_and_by_state) ... ok
+test_login_invalid_credentials (djangoapp.tests.DjangoAppViewTests.test_login_invalid_credentials) ... ok
+test_login_logout_flow (djangoapp.tests.DjangoAppViewTests.test_login_logout_flow) ... ok
+test_registration_missing_fields (djangoapp.tests.DjangoAppViewTests.test_registration_missing_fields) ... ok
+test_registration_success_and_duplicate (djangoapp.tests.DjangoAppViewTests.test_registration_success_and_duplicate) ... ok
+test_static_pages_render (djangoapp.tests.DjangoAppViewTests.test_static_pages_render) ... ok
 
-5. Run Linter
-   Run pwd
-   /home/runner/work/xrwvm-fullstack_developer_capstone/xrwvm-fullstack_developer_capstone
-   find . -name "*.py" -not -path "*/.*" -exec flake8 --max-line-length=120 --ignore=E501,W503,F401,E402 {} +
-   Linted all the python files successfully
+----------------------------------------------------------------------
+Ran 13 tests in 2.477s
 
-Step Output (lint_js):
-----------------------
-1. Checkout Repository
-   Run actions/checkout@v3
-   Syncing repository: Jayshree-08/xrwvm-fullstack_developer_capstone
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).
 
-2. Install Node.js
-   Run actions/setup-node@v3
-   Version: 18.20.4
+--- Step 5: Node.js Version & Database API Syntax Check ---
+v22.18.0
+OK: server/database/app.js
+OK: server/database/dealership.js
+OK: server/database/inventory.js
+OK: server/database/review.js
 
-3. Install JSHint
-   Run npm install jshint --global
-   + jshint@2.13.6
-   added 27 packages in 2s
+--- Step 6: React Frontend Production Build ---
 
-4. Run Linter
-   Run find ./server/database -name "*.js" -exec jshint --extract=auto --esversion=8 {} +
-   Linted all the js files successfully
+> usermgmt@0.1.0 build
+> react-scripts build
+
+Creating an optimized production build...
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Compiled with warnings.
+
+Warning
+(6:27710) autoprefixer: Replace color-adjust to print-color-adjust. The color-adjust shorthand is currently deprecated.
+
+Search for the keywords to learn more about each warning.
+To ignore, add // eslint-disable-next-line to the line before.
+
+File sizes after gzip:
+
+  61.71 kB  build/static/js/main.f3ecfc99.js
+  25.65 kB  build/static/css/main.2f3c8316.css
+
+The project was built assuming it is hosted at /.
+You can control this with the homepage field in your package.json.
+
+The build folder is ready to be deployed.
+You may serve it with a static server:
+
+  npm install -g serve
+  serve -s build
+
+Find out more about deployment here:
+
+  https://cra.link/deployment
+
+
+--- Step 7: Report Workflow Success ---
+All local CI/CD checks (backend lint, Django checks/tests, JS check, React build) succeeded!

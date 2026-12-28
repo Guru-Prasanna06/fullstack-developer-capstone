@@ -60,6 +60,16 @@ coverage.xml
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
+server/static/
+
+# Node / Frontend stuff:
+node_modules/
+server/frontend/build/
+server/database/node_modules/
+server/frontend/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
 # Flask stuff:
 instance/
@@ -103,12 +113,22 @@ celerybeat.pid
 
 # Environments
 .env
+*.env
+!.env.example
 .venv
+.venv/
 env/
 venv/
 ENV/
 env.bak/
 venv.bak/
+server/.venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
 
 # Spyder project settings
 .spyderproject

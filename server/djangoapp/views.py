@@ -13,20 +13,34 @@ from .restapis import get_request, analyze_review_sentiments, post_review
 logger = logging.getLogger(__name__)
 
 
-# Create your views here.
-
 # Create a `login_user` view to handle sign in request
 @csrf_exempt
 def login_user(request):
-    data = json.loads(request.body)
-    username = data['userName']
-    password = data['password']
+    if request.method != "POST":
+        return JsonResponse({"error": "Method not allowed"}, status=405)
+
+    try:
+        data = json.loads(request.body)
+    except (json.JSONDecodeError, TypeError):
+        return JsonResponse({"error": "Invalid JSON payload"}, status=400)
+
+    username = data.get('userName', '').strip()
+    password = data.get('password', '')
+    if not username or not password:
+        return JsonResponse(
+            {"userName": username, "error": "Username and password are required"},
+            status=400
+        )
+
     user = authenticate(username=username, password=password)
-    data = {"userName": username}
     if user is not None:
         login(request, user)
-        data = {"userName": username, "status": "Authenticated"}
-    return JsonResponse(data)
+        return JsonResponse({"userName": username, "status": "Authenticated"})
+
+    return JsonResponse(
+        {"userName": username, "error": "Invalid username or password"},
+        status=401
+    )
 
 
 # Create a `logout_request` view to handle sign out request
@@ -39,34 +53,42 @@ def logout_request(request):
 # Create a `registration` view to handle sign up request
 @csrf_exempt
 def registration(request):
-    data = json.loads(request.body)
-    username = data['userName']
-    password = data['password']
-    first_name = data.get('firstName', '')
-    last_name = data.get('lastName', '')
-    email = data.get('email', '')
+    if request.method != "POST":
+        return JsonResponse({"error": "Method not allowed"}, status=405)
 
-    username_exist = False
     try:
-        User.objects.get(username=username)
-        username_exist = True
-    except User.DoesNotExist:
-        logger.debug(f"{username} is new user")
+        data = json.loads(request.body)
+    except (json.JSONDecodeError, TypeError):
+        return JsonResponse({"error": "Invalid JSON payload"}, status=400)
 
-    if not username_exist:
-        user = User.objects.create_user(
-            username=username,
-            first_name=first_name,
-            last_name=last_name,
-            password=password,
-            email=email
+    username = data.get('userName', '').strip()
+    password = data.get('password', '')
+    first_name = data.get('firstName', '').strip()
+    last_name = data.get('lastName', '').strip()
+    email = data.get('email', '').strip()
+
+    if not username or not password or not first_name or not last_name or not email:
+        return JsonResponse(
+            {"error": "All five fields are required"},
+            status=400
         )
-        login(request, user)
-        data = {"userName": username, "status": "Authenticated"}
-        return JsonResponse(data)
-    else:
-        data = {"userName": username, "error": "Already Registered"}
-        return JsonResponse(data)
+
+    if User.objects.filter(username=username).exists():
+        return JsonResponse(
+            {"userName": username, "error": "Already Registered"},
+            status=400
+        )
+
+    user = User.objects.create_user(
+        username=username,
+        first_name=first_name,
+        last_name=last_name,
+        password=password,
+        email=email
+    )
+    login(request, user)
+    logger.debug(f"{username} registered successfully")
+    return JsonResponse({"userName": username, "status": "Authenticated"})
 
 
 # Get list of cars
@@ -84,7 +106,7 @@ def get_cars(request):
     return JsonResponse({"CarModels": cars})
 
 
-# Update `get_dealerships` to render list of dealerships (all or by state)
+# Render list of dealerships (all or by state)
 def get_dealerships(request, state="All"):
     if state == "All":
         endpoint = "/fetchDealers"
@@ -94,7 +116,7 @@ def get_dealerships(request, state="All"):
     return JsonResponse({"status": 200, "dealers": dealerships or []})
 
 
-# Create `get_dealer_reviews` view to render reviews of a dealer
+# Render reviews of a dealer with sentiment analysis
 def get_dealer_reviews(request, dealer_id):
     if dealer_id:
         endpoint = f"/fetchReviews/dealer/{dealer_id}"
@@ -104,29 +126,39 @@ def get_dealer_reviews(request, dealer_id):
             response = analyze_review_sentiments(review_text)
             review_detail['sentiment'] = response.get('sentiment', 'neutral')
         return JsonResponse({"status": 200, "reviews": reviews})
-    else:
-        return JsonResponse({"status": 400, "message": "Bad Request"})
+    return JsonResponse({"status": 400, "message": "Bad Request"}, status=400)
 
 
-# Create `get_dealer_details` view to render dealer details
+# Render dealer details
 def get_dealer_details(request, dealer_id):
     if dealer_id:
         endpoint = f"/fetchDealer/{dealer_id}"
         dealership = get_request(endpoint)
-        return JsonResponse({"status": 200, "dealer": dealership})
-    else:
-        return JsonResponse({"status": 400, "message": "Bad Request"})
+        return JsonResponse({"status": 200, "dealer": dealership or []})
+    return JsonResponse({"status": 400, "message": "Bad Request"}, status=400)
 
 
-# Create `add_review` view to submit a review
+# Submit a review (requires authenticated session)
 @csrf_exempt
 def add_review(request):
-    if not request.user.is_anonymous or True:  # Allow submission from API or session
+    if request.method != "POST":
+        return JsonResponse({"status": 405, "message": "Method not allowed"}, status=405)
+
+    if request.user.is_anonymous:
+        return JsonResponse({"status": 403, "message": "Unauthorized"}, status=403)
+
+    try:
         data = json.loads(request.body)
-        try:
-            response = post_review(data)
-            return JsonResponse({"status": 200, "response": response})
-        except Exception as err:
-            return JsonResponse({"status": 401, "message": str(err)})
-    else:
-        return JsonResponse({"status": 403, "message": "Unauthorized"})
+    except (json.JSONDecodeError, TypeError):
+        return JsonResponse({"status": 400, "message": "Invalid JSON payload"}, status=400)
+
+    try:
+        response = post_review(data)
+        if response is None:
+            return JsonResponse(
+                {"status": 502, "message": "Dealership database service unavailable"},
+                status=502
+            )
+        return JsonResponse({"status": 200, "response": response})
+    except Exception as err:
+        return JsonResponse({"status": 500, "message": str(err)}, status=500)

@@ -1,0 +1,58 @@
+services:
+  # 1. Node.js + Express Dealership & Review API (supports MongoDB via MONGO_URL or seeded JSON fallback)
+  - type: web
+    name: autosphere-dealer-api
+    env: node
+    rootDir: server/database
+    buildCommand: npm install
+    startCommand: node app.js
+    plan: free
+    envVars:
+      - key: PORT
+        value: 3030
+      - key: MONGO_URL
+        sync: false
+
+  # 2. Flask + NLTK VADER Sentiment Analysis Microservice
+  - type: web
+    name: autosphere-sentiment-api
+    env: docker
+    rootDir: server/djangoapp/microservices
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: PORT
+        value: 5050
+
+  # 3. Django + React Full-Stack Web Application (Gunicorn + WhiteNoise)
+  - type: web
+    name: autosphere-dealership-web
+    env: docker
+    rootDir: server
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com,localhost,127.0.0.1"
+      - key: CSRF_TRUSTED_ORIGINS
+        value: "https://*.onrender.com"
+      - key: backend_url
+        fromService:
+          type: web
+          name: autosphere-dealer-api
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: sentiment_analyzer_url
+        fromService:
+          type: web
+          name: autosphere-sentiment-api
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: DJANGO_SUPERUSER_USERNAME
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false
+      - key: DJANGO_SUPERUSER_EMAIL
+        value: guruprasanna@example.com

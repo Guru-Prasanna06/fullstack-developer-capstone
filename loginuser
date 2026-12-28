@@ -1,5 +1,17 @@
-curl -X POST http://localhost:8000/djangoapp/login \
+curl -i -c cookies.txt -X POST http://127.0.0.1:8000/djangoapp/login \
   -H "Content-Type: application/json" \
-  -d '{"userName": "admin", "password": "adminpassword"}'
+  -d '{"userName": "guruprasanna", "password": "CapstoneUser@2026"}'
 
-{"userName": "admin", "status": "Authenticated"}
+HTTP/1.1 200 OK
+Date: Mon, 28 Dec 2026 15:59:26 GMT
+Server: WSGIServer/0.2 CPython/3.14.6
+Content-Type: application/json
+X-Frame-Options: DENY
+Content-Length: 55
+Vary: Cookie
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Set-Cookie: sessionid=wtfn1mh6d8g2rgr41n5yda425vg469d0; expires=Mon, 11 Jan 2027 15:59:26 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax
+
+{"userName": "guruprasanna", "status": "Authenticated"}

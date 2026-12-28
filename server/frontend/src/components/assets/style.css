@@ -1,125 +1,121 @@
-img{
-  width: 60%;
-  align-self: center;
+:root {
+  --brand-primary: #0f172a;
+  --brand-secondary: #1e293b;
+  --brand-accent: #0ea5e9;
+  --brand-accent-dark: #0284c7;
+  --brand-surface: #ffffff;
+  --brand-bg: #f1f5f9;
+  --brand-border: #e2e8f0;
+  --brand-text: #0f172a;
+  --brand-muted: #64748b;
+  --brand-radius: 14px;
+  --brand-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
 }
 
-.card{
-  border: rgb(103, 102, 105) 3px solid;
-  display: flex;  
-  flex-direction: column;
-  margin-left:5%;
-  margin-right:5%;
-  margin-top: 1%;
-  margin-bottom: 1%;
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-.row{
-  display: flex;  
-  flex: 1;
-  flex-direction: row;
-  margin: auto;
-  margin-top: 1%;
-  justify-content: center;
-  padding:20px;
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--brand-bg);
+  color: var(--brand-text);
 }
 
-.container{
-  justify-content: center;
-}
-.details{
-  font-size: 20px;
-  color: rgb(97, 64, 128);
-  padding:20px;
+.site-navbar {
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+  padding: 0.85rem 1.5rem;
 }
 
-.title{
-  font-size: 20px;
-  background-color: rgb(97, 64, 128);
-  color: white;
-  text-align: center;
-  margin:20px;
-  padding:5px;
-}
-
-.homepage_links{
-  color:  rgb(97, 64, 128);
-  padding: 25%;
-  font-size: larger;
-  }
-
-.loginlink{
+.site-navbar .navbar-brand {
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
   display: flex;
-  flex-direction: row;
-  justify-content: flex-end;
-}
-
-.banner{
-  display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  flex:1
+  gap: 0.5rem;
+  text-decoration: none;
 }
 
-.form_panel {
-  padding:2%;
-  display: flex;
-  flex-direction: column;
-  border-radius: 50px;
-  text-align:center;
-  box-shadow: 2px 2px 2px 3px #999;
-  margin: auto;
-  min-width: 350px;
-  width: 80%;
-  margin-top:3%
+.site-navbar .brand-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brand-accent);
 }
 
-.navitems{
+.site-navbar .nav-link {
+  color: #cbd5e1 !important;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 0.45rem 0.9rem !important;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.site-navbar .nav-link:hover {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.site-navbar .nav-link.active {
+  color: #ffffff !important;
+  background-color: rgba(14, 165, 233, 0.22);
+  border-bottom: 2px solid var(--brand-accent);
+}
+
+.loginlink {
   display: flex;
   flex-direction: row;
-  padding: 20px;
-  flex: 1;
-  justify-content: flex-start;
-  justify-self: center;
-}
-
-.nav_item{
-  margin-left:15px;
-  font-size: 20px;
-  color: black;
-  align-self: center;
-}
-
-.username{
-  font: 30px sans-serif;
-  color:black;
-  justify-content: 'flex-end';
-  align-self:flex-end;
-  vertical-align: middle;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
 .input_panel {
   display: flex;
   flex-direction: row;
-  padding: 20px;
-  flex: 1;
-  justify-content:flex-end;
-  align-items: flex-end;
-  vertical-align: middle;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-.small_header{
-  font: 30px sans-serif;
-  color:black;
-  margin: .5cm;
+.nav_item {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav_item:hover {
+  color: #ffffff;
+  background-color: var(--brand-accent);
+  border-color: var(--brand-accent);
+}
+
+.username {
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  background: rgba(14, 165, 233, 0.2);
+  border: 1px solid rgba(14, 165, 233, 0.5);
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 .img_icon {
-  align-self: center;
-    width:40px;
-    background-color:#0C9;
-    color:#FFF;
-    border-radius:50px;
-    text-align:center;
-    box-shadow: 2px 2px 3px #999;  
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  opacity: 0.75;
 }
