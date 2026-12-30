@@ -61,7 +61,7 @@ jobs:
 
       - name: Run JSHint
         run: |
-          find ./server/database -maxdepth 1 -name "*.js" -exec jshint --esversion=8 {} +
+          find ./server/database -maxdepth 1 -name "*.js" -exec jshint --config ./server/database/.jshintrc {} +
           echo "Linted all JavaScript files successfully"
 
   frontend_build:

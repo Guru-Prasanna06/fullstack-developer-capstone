@@ -26,12 +26,10 @@ const Reviews = require('./review');
 const Dealerships = require('./dealership');
 
 let useMongo = false;
-let memoryDealerships = Array.isArray(dealershipsData.dealerships)
-  ? [...dealershipsData.dealerships]
-  : [];
-let memoryReviews = Array.isArray(reviewsData.reviews)
-  ? [...reviewsData.reviews]
-  : [];
+let memoryDealerships = Array.isArray(dealershipsData.dealerships) ?
+  [...dealershipsData.dealerships] : [];
+let memoryReviews = Array.isArray(reviewsData.reviews) ?
+  [...reviewsData.reviews] : [];
 
 mongoose
   .connect(mongoUrl, {
